@@ -163,6 +163,7 @@ export class People {
       else if (this.cam?.isPerspectiveCamera && (this.trimIn -= dt) <= 0) this.trimCrowd(B, want);
     }
     this.worksites?.staff(B, want);
+    this.garriga?.update(B, want);
     this.queue?.update(B, want);
     this.tourists?.update(B, want, cold);
     const street = want - (this.tourists?.reserve || 0);

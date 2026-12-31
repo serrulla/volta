@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { plainColour } from './lean.js';
 import { U, clamp, lerp } from './data.js';
 import { marks } from './horizon-marks.js';
-import { RIDE, FINE, FINE_W, rowsOf, rimAt } from './outline.js';
+import { RIDE, FINE, FINE_W, HORIZON as BOX, rowsOf, rimAt } from './outline.js';
 import { MASK, GROUND, IN_TOWN, GROUND_TOWN } from './cells.js';
 import { SIDE } from './city.js';
 import { WOODS_GROUND, woodUniforms } from './green/woods.js';
@@ -29,7 +29,7 @@ const HAZE = `float hzD = fogDensity * max(vFogDepth, 0.); vec3 hzF = uHz.y > 0.
   put('fog_fragment', 'exp(-hd));', 'exp(-hd * vec3(.74, .98, 1.3)));');
   THREE.UniformsLib.fog.uHz = hz; for (const k in THREE.ShaderLib) if (THREE.ShaderLib[k].uniforms?.fogDensity) THREE.ShaderLib[k].uniforms.uHz = hz; }
 
-const FW = FINE_W, BOX = [-14000, -13000, 12000, 11000], SEA = -1.7; // the level of the sea, unless the game's own water says otherwise
+const FW = FINE_W, SEA = -1.7; // the level of the sea, unless the game's own water says otherwise
 const TOWN = IN_TOWN; // inTown(p): does the game's own town stand there? See cells.js
 const v4 = (a, w) => new THREE.Vector4(a[0], a[1], 1 / (a[2] - a[0]), w / (rowsOf(a, w) * (a[2] - a[0]))), srgb = 'vec3 S(float r, float g, float b) { return pow(vec3(r, g, b) / 255., vec3(2.2)); }';
 const HASH = 'float hh(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); } float hn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1., 0.)), f.x), mix(hh(i + vec2(0., 1.)), hh(i + 1.), f.x), f.y); }';

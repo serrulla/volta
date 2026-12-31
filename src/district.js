@@ -19,6 +19,13 @@ function open(f) {
   if (at !== g.length) throw new Error(`districts.json: ${at} cells, not ${g.length}`); G = { ...f, g };
 }
 export function district(x, z) {
+  // The old thermal town and the garden villas along El Passeig. The Congost industrial estates lie to the south.
+  if (z < -31232) {
+    if (z > -32200 && x < 9550) return 'zonafranca';
+    if (x < 9230 || x > 10400) return 'collserola';
+    return z > -32960 && x > 9740 ? 'pedralbes' : 'sarria';
+  }
+  if (z < -9750) return z < -18100 && z > -24100 ? 'zonafranca' : 'santandreu';
   if (G) { const i = Math.floor((x - G.x0) / G.cell), j = Math.floor((z - G.z0) / G.cell); return G.names[G.g[Math.max(0, Math.min(G.h - 1, j)) * G.w + Math.max(0, Math.min(G.w - 1, i))]]; }
   let b = '', bd = 1e12; for (const q of PTS) { const d = (q[0] - x) ** 2 + (q[1] - z) ** 2; if (d < bd) { bd = d; b = q[2]; } } return b;
 }

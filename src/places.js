@@ -4,6 +4,9 @@ export const STARTS = [
   ['Plaça de Catalunya', 41.38695, 2.1691, 326], ['Passeig de Gràcia', 41.39153, 2.16569, 317], ['Sagrada Família', 41.40388, 2.17595, 225], ['Arc de Triomf', 41.39221, 2.17902, 133], ['Barceloneta beach', 41.37879, 2.19158, 74], ['Gothic Quarter', 41.38163, 2.17589, 132], ['El Born', 41.38737, 2.18329, 135], ['La Rambla', 41.38074, 2.17349, 147],
   ['Plaça d’Espanya', 41.37381, 2.15003, 333], ['Gràcia', 41.40289, 2.15635, 137], ['Poblenou', 41.40036, 2.20232, 314], ['Glòries', 41.40383, 2.18963, 72], ['Hospital de Sant Pau', 41.41141, 2.17461, 225], ['Diagonal', 41.3966, 2.15997, 62], ['El Raval', 41.37959, 2.16859, 318], ['MACBA', 41.38333, 2.16746, 326],
   ['Sant Antoni', 41.37907, 2.16263, 315], ['Poble-sec', 41.37503, 2.169, 271], ['Columbus', 41.37666, 2.17865, 31], ['Port Olímpic', 41.38697, 2.19746, 315], ['Universitat', 41.38636, 2.16418, 45], ['Rambla de Catalunya', 41.39158, 2.1626, 134], ['Via Laietana', 41.38473, 2.17772, 134], ['Montjuïc', 41.37235, 2.17245, 272], ['Casa Vicens', 41.40351, 2.15099, 240],
+  ['La Garriga', 41.68524151, 2.28558924, 84],
+  ['Blancafort', 41.681793, 2.28623486, 358],
+  ['Pinetons', 41.69361528, 2.28447735, 352],
 ];
 export const SIGHTS = [
   ['Camp Nou · Penalties', 41.37953, 2.12374, 65, 'Walk up to the stadium and press E to take five penalties against the FC Barcelona keeper.'],
@@ -27,4 +30,8 @@ export const SIGHTS = [
   ['Dona i Ocell', 41.37778, 2.14695, 60, 'Woman and Bird, 22 metres tall: one of Joan Miró’s last great works, 1983.'], ['Plaça de la Vila de Gràcia', 41.4002, 2.15765, 45, 'Gràcia was a town of its own until 1897. The bell tower still behaves as if it were.'], ['Park Güell', 41.41388, 2.15263, 170, 'Planned as a garden suburb of some sixty houses. Hardly anybody wanted to live so far out.'], ['Torre de les Aigües', 41.39325, 2.16982, 75, 'A water tower in the middle of an Eixample block. In summer the garden round it has a paddling pool.'],
   ['Les Tres Xemeneies', 41.37421548, 2.17104829, 160, 'The brick chimneys of La Canadenca rise 72 metres above Poble-sec.'],
   ['Cementiri del Poblenou', 41.39569, 2.20259, 140, 'Look for the Kiss of Death, a marble skeleton of 1930 that is gentler than it sounds.'], ['Miró’s mosaic', 41.38132, 2.17325, 35, 'Joan Miró, 1976, in the middle of the Rambla. He wanted people to walk on it.'], ['The lamp-benches', 41.3935, 2.1638, 45, 'Pere Falqués, 1906. Half the world thinks they are by Gaudí.'],
+  ['La Garriga', 41.68524151, 2.28558924, 84, 'The old road to Vic meets Plaça de l’Església here. Follow Carrer del Centre south to the baths and the summer villas of the Illa Raspall.'],
+  ['Hotel Spa Balneari Blancafort', 41.68199104, 2.28617508, 26, 'Look for the red thermal hotel on Carrer dels Banys. Iryna, a visitor from Ukraine, and her younger friend Yulia are by the arches.'],
+  ['Parc dels Pinetons', 41.69361528, 2.28447735, 40, 'The path along the Congost passes a pine grove. Look for the blue slide and the stepping stones.'],
+  ['Casa Barbey', 41.68329663, 2.28709568, 80, 'Raspall’s summer villa of 1911, with a ceramic garden wall and a square lookout.'],
 ];

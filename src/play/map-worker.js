@@ -18,8 +18,8 @@ const TYPES = { uint16: Uint16Array, uint8: Uint8Array };
 async function drawn(base) {
   const f = await load(base, 'gpsmap'), b = await bytes(f.data, 'deflate'), get = k => { const s = f.sections[k]; return s && new TYPES[s[0]](b.buffer, s[1], s[2]); }, o = { bounds: f.bounds };
   for (const k of ['house', 'land', 'tree', 'water', 'bike', 'walk', 'steps', 'far', 'farroad']) {
-    const n = get(k + '.n'); if (!n) { o[k] = { n: 0 }; continue; } const d = get(k + '.d'), t = d.length / 2, at = new Uint32Array(n.length + 1), p = new Float32Array(t), box = new Float32Array(n.length * 4); let x = 0, z = 0, q = 0; const step = i => { const u = d[i] | d[t + i] << 8; return u >> 1 ^ -(u & 1); };
-    for (let i = 0; i < n.length; i++) { at[i + 1] = at[i] + n[i]; let a = 1e9, c = 1e9, e = -1e9, g = -1e9; for (let j = 0; j < n[i]; j++) { x = x + step(q) << 16 >> 16; z = z + step(q + 1) << 16 >> 16; /* steps go round at 16 bits, as in the file */ const X = x * f.step, Z = z * f.step; p[q++] = X; p[q++] = Z; if (X < a) a = X; if (X > e) e = X; if (Z < c) c = Z; if (Z > g) g = Z; } box.set([a, c, e, g], i * 4); }
+    const n = get(k + '.n'); if (!n) { o[k] = { n: 0 }; continue; } const d = get(k + '.d'), north = get(k + '.north'), t = d.length / 2, at = new Uint32Array(n.length + 1), p = new Float32Array(t), box = new Float32Array(n.length * 4); let x = 0, z = 0, q = 0; const step = i => { const u = d[i] | d[t + i] << 8; return u >> 1 ^ -(u & 1); };
+    for (let i = 0; i < n.length; i++) { at[i + 1] = at[i] + n[i]; let a = 1e9, c = 1e9, e = -1e9, g = -1e9; for (let j = 0; j < n[i]; j++) { x = x + step(q) << 16 >> 16; z = z + step(q + 1) << 16 >> 16; /* Half-metre steps wrap every 32.768 km. La Garriga is in the next band north. */ const X = x * f.step, Z = (z - (north?.[q / 2] ?? 0) * 65536) * f.step; p[q++] = X; p[q++] = Z; if (X < a) a = X; if (X > e) e = X; if (Z < c) c = Z; if (Z > g) g = Z; } box.set([a, c, e, g], i * 4); }
     o[k] = { n: n.length, at, p, c: get(k + '.c'), h: get(k + '.h'), box };
   } return o;
 }

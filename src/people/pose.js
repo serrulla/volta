@@ -71,6 +71,13 @@ export function solve(b, s, out) {
   // fingers close about the line of the knuckles
   for (let k = 0; k < 2; k++) { const h = k ? 13 : 9, a = 24 + k * 2, F = b.fing?.[k], name = k ? s.R : s.L; if (!F) { set(R[a], R[h]); set(R[a + 1], R[h]); P[a].set(P[h]); P[a + 1].set(P[h]); continue; } const g = GRIP[name], sip = name === 'coffee' ? 0 : Math.sin(t * .5 + sd * 5 + k * 2) * .04, c1 = (g ? g[0] : run ? .7 : .08 + .16 * hash1(sd + 21 + k)) + (g ? 0 : sip), c2 = g ? g[1] : run ? 1 : .18 + .22 * hash1(sd + 23 + k); spin(F[2], c1, t1); mul(R[h], t1, R[a]); joint(h, a, F[0], J[h]); spin(F[2], c2, t1); mul(R[a], t1, R[a + 1]); joint(a, a + 1, F[1], F[0]); }
   gaze(b, s);
+  // For a child, scale the head and eyes together about the neck joint.
+  if (s.headScale) {
+    for (const i of [5, 28, 29]) {
+      for (let j = 0; j < 9; j++) R[i][j] *= s.headScale;
+      for (let j = 0; j < 3; j++) P[i][j] = P[5][j] + (P[i][j] - P[5][j]) * s.headScale;
+    }
+  }
   write(b, out);
 }
 /** Hands the bones over as they stand now: what each does to a point of the body at rest. */

@@ -1,4 +1,5 @@
 // The street answers: who looks round, steps back, shakes a fist, films or shouts when you ride by. Joins voices, horns and thieves to the game, and tells the points (bus.js) what happened.
+import { Garriga } from '../people/garriga.js';
 import { Tourists } from '../people/tourists.js';
 import { Worksites } from '../worksites/index.js';
 import { clamp, hash } from '../data.js'; import { Grid, lightState } from '../streets.js';
@@ -10,6 +11,7 @@ export class Street {
   constructor(o) {
     Object.assign(this, o); this.people = o.traffic.people; this.t = 0; this.k = 1; this.heat = 0; this.zone = false; this.next = 0; this.mark = new WeakMap(); this.ms = 0; this.coo = { n: 0 };
     this.voices = new Voices({ sound: o.sound, streets: o.streets, camera: o.camera, root: o.ui.root }); this.bodies = new Bodies(this.people, o.streets);
+    this.people.garriga = new Garriga(this.people, this.voices);
     this.people.tourists = new Tourists(this.people, this.bodies);
     this.people.worksites = this.worksites = new Worksites(this);
     this.honk = new Honk({ scene: o.scene, traffic: o.traffic, voices: this.voices, sound: o.sound }); this.thieves = new Thieves({ scene: o.scene, people: this.people, streets: o.streets, props: o.props, bodies: this.bodies, voices: this.voices, ui: o.ui });
@@ -53,7 +55,7 @@ export class Street {
   update(dt, clock, live, walking) {
     const t0 = performance.now(), B = this.B = this.bike.pos, bf = this.bf = this.bike.fwd(), bv = this.bv = Math.abs(this.bike.v); this.t += dt; this.clock = clock; for (const o of [this.honk, this.thieves]) { o.B = B; o.bf = bf; o.bv = bv; } this.voices.update(dt); this.bodies.update(dt, this.t);
     if (live) this.ride(dt, clock, B, bf, bv);
-    if (live || walking) this.worksites.greet();
+    if (live || walking) { this.people.garriga.greet(B); this.worksites.greet(); }
     this.honk.update(dt, B, bf, bv, live); this.thieves.update(dt, B, bf, bv, live, walking); this.ms = performance.now() - t0;
   }
   ride(dt, clock, B, bf, bv) {

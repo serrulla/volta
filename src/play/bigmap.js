@@ -1,4 +1,5 @@
 // The big map (M): the whole city down to one block. A click sets the goal, a click on a sign shows its card, the search finds streets, shops and companies.
+import { HORIZON } from '../outline.js';
 import { ICONS } from './blips.js';
 import { SANS } from '../type.js';
 import { road, riderDot } from './minimap.js';
@@ -113,7 +114,7 @@ export class BigMap {
   /** The zoom at which the whole city is in view. */
   least() { const b = this.bounds ??= this.gps.bounds || [-9900, -9100, 5200, 8100]; const L = BigMap.LAND; return Math.max(innerWidth / (L[2] - L[0]), innerHeight / (L[3] - L[1]), Math.min(innerWidth / (b[2] - b[0]), innerHeight / (b[3] - b[1])) * .95); }
   /** The land that is drawn; the picture stays inside it. */
-  static LAND = [-14000, -13000, 12000, 11000];
+  static LAND = HORIZON;
   glide(x, z, k = this.k) { this.to = { x, z, k }; this.v = [0, 0]; }
   zoom(f, px = innerWidth / 2, py = innerHeight / 2) { const k0 = this.to?.k ?? this.k, k = Math.max(this.least(), Math.min(NEAREST, k0 * f)); this.pin = [this.x + (px - innerWidth / 2) / this.k, this.z + (py - innerHeight / 2) / this.k, px, py]; this.to = { k }; this.dirty = true; }
   world(px, py) { return [this.x + (px - innerWidth / 2) / this.k, this.z + (py - innerHeight / 2) / this.k]; }
